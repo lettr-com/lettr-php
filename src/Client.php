@@ -76,9 +76,17 @@ final class Client implements SupportsDeleteWithResponse, SupportsRequestHeaders
      *                                   of a rate-limit 429, each waiting at most
      *                                   5 seconds. Pass {@see RetryConfig::disabled()}
      *                                   to throw on the first 429.
+     * @param  TimeoutConfig|null  $timeout  How long to wait for the API. Defaults to
+     *                                       {@see TimeoutConfig::default()}: 30 seconds
+     *                                       per request, 10 seconds to connect.
      */
-    public function __construct(string $apiKey, ?string $userAgentSuffix = null, ?RetryConfig $retry = null)
-    {
+    public function __construct(
+        string $apiKey,
+        ?string $userAgentSuffix = null,
+        ?RetryConfig $retry = null,
+        ?TimeoutConfig $timeout = null,
+    ) {
+        $timeout ??= TimeoutConfig::default();
         $this->apiKey = $apiKey;
         $this->retry = $retry;
         // Strip control characters (incl. CR/LF) so a caller-supplied suffix
@@ -90,8 +98,8 @@ final class Client implements SupportsDeleteWithResponse, SupportsRequestHeaders
             .($suffix !== '' ? ' '.$suffix : '');
         $this->httpClient = new GuzzleClient([
             'base_uri' => Lettr::BASE_URL,
-            'timeout' => 30,
-            'connect_timeout' => 10,
+            'timeout' => $timeout->timeout,
+            'connect_timeout' => $timeout->connectTimeout,
         ]);
     }
 

@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **`Lettr\TimeoutConfig`** — `timeout` (default 30 seconds) and `connectTimeout` (default 10 seconds), which were fixed before. Pass it as the new optional fourth argument to `Lettr::client($apiKey, $userAgentSuffix, $retry, $timeout)` or `new Client(...)`. Both must be greater than zero. The defaults are unchanged.
+
 ## [2.9.0] - 2026-11-05
 
 The SDK now copes with the API's rate limit (3 requests per second per team) on its own, and splits bulk contact calls that are over the 1000-contact cap. No signatures or return types change; code written against 2.8.0 keeps compiling.
