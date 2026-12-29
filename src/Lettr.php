@@ -76,10 +76,16 @@ final class Lettr
      *                                        (e.g. "lettr-laravel/2.2.0").
      * @param  RetryConfig|null  $retry  How to handle the rate limit; see {@see RetryConfig}.
      *                                   Defaults to retrying rate-limit 429s.
+     * @param  TimeoutConfig|null  $timeout  How long to wait for the API; see {@see TimeoutConfig}.
+     *                                       Defaults to 30 seconds per request, 10 to connect.
      */
-    public static function client(string $apiKey, ?string $userAgentSuffix = null, ?RetryConfig $retry = null): self
-    {
-        return new self(new Client($apiKey, $userAgentSuffix, $retry));
+    public static function client(
+        string $apiKey,
+        ?string $userAgentSuffix = null,
+        ?RetryConfig $retry = null,
+        ?TimeoutConfig $timeout = null,
+    ): self {
+        return new self(new Client($apiKey, $userAgentSuffix, $retry, $timeout));
     }
 
     /**

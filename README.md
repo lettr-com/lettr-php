@@ -518,6 +518,26 @@ if ($rateLimit !== null) {
 }
 ```
 
+### Timeouts
+
+A request may take up to 30 seconds, of which up to 10 seconds to connect.
+Change either limit with `TimeoutConfig`:
+
+```php
+use Lettr\Lettr;
+use Lettr\TimeoutConfig;
+
+$lettr = Lettr::client('your-api-key', timeout: new TimeoutConfig(
+    timeout: 10,        // seconds for the whole request
+    connectTimeout: 3,  // seconds to connect
+));
+```
+
+A request that runs out of time throws `TransporterException`. The API may still
+have processed it, so pass an [idempotency key](#idempotent-sends) if you retry
+a send. The limits apply to each HTTP request: when a rate-limit 429 is retried,
+every attempt gets the full timeout, and the waits in between are not counted.
+
 ### Sending Quotas
 
 Free tier teams have monthly and daily sending limits. Quota headers are included in send email responses:
