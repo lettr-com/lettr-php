@@ -84,6 +84,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full notes; the table below lists each 
 
 | Version | Type     | Highlights                                                                                     |
 | :------ | :------- | :--------------------------------------------------------------------------------------------- |
+| `2.11.0` | Minor   | `AuthStatus::$region`: the data region of the account (`eu` or `us`) on the auth check |
 | `2.10.0` | Minor   | Configurable request and connect timeouts (`TimeoutConfig`)                                    |
 | `2.9.0` | Minor    | Automatic retry of rate-limit 429s, request pacing, chunking of bulk contact calls over 1000 (`RetryConfig`, `PartialBulkFailureException`) |
 | `2.8.0` | Minor    | `ScheduledEmail` type and `ScheduledEmailState`, `listScheduled()`, fix for `getScheduled()`   |
