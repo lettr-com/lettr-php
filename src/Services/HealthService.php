@@ -37,7 +37,7 @@ final class HealthService
      */
     public function authCheck(): AuthStatus
     {
-        /** @var array{team_id: int, timestamp: string} $response */
+        /** @var array{team_id: int, timestamp: string, region?: string|null} $response */
         $response = $this->transporter->get(self::AUTH_CHECK_ENDPOINT);
 
         return AuthStatus::from($response);

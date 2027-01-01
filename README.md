@@ -364,6 +364,7 @@ echo $status->isHealthy(); // true/false
 $auth = $lettr->health()->authCheck();
 
 echo $auth->teamId;    // Your team ID
+echo $auth->region;    // Data region of your account: "eu" or "us"
 echo $auth->timestamp; // Timestamp object
 ```
 

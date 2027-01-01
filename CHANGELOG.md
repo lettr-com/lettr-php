@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **`AuthStatus::$region`** — the data region of the team's account (`"eu"` or `"us"`), returned by `$lettr->health()->authCheck()`. It says where the team's mail is sent and received. Null when the API response does not carry it.
+
 ## [2.10.0] - 2026-12-29
 
 ### Added
